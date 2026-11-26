@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plugin-platform-worldwideweb"
+version = "0.1.0"  # the plugin's own release (CHANGELOG.md); the app shows it on the Plugins view
+description = "The World Wide Web tab for Liminal's platform: the traffic, the hosts and the internet's infrastructure on a globe."
+readme = "README.md"
+requires-python = ">=3.10"
+# the library it plugs into: liminal-libs 1.105.0's WorldWideWeb base (machines/worldweb.py: the tab, moved there from
+# the Firewall base, and what it asks of a firewall through the platform), with the GeoIP reader ([geo])
+dependencies = ["liminal-libs[geo]>=1.105.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.entry-points."liminal.providers"]
+worldwideweb = "plugin_platform_worldwideweb"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

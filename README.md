@@ -1,0 +1,78 @@
+# plugin-platform-worldwideweb
+
+The World Wide Web tab for Liminal's platform, as a plugin of its own: the traffic at this machine's adapter, the hosts
+each program talks with and the internet's infrastructure, on a globe.
+
+The user's words: 2026-11-14, "so for the firewall's both are going to get a 'world wide web view' that shows the globe
+and the routes incoming all traffic, as well as monitoring port traffic stats"; 2026-11-23 (Monday list item 33), the
+World Wide Web tab "as a plugin of its own".
+
+Until liminal-libs 1.105.0 the tab was the firewalls' (firewall-windows from 0.6.0, firewall-linux from 0.8.0), drawn by
+the library's Firewall base. It is this plugin's now, built on the library's `WorldWideWeb` base
+(`liminal_libs.machines.worldweb`). The firewalls keep their rules, their Netstat tab and the hosts' recording.
+
+## What it shows
+
+Drawn under the platform's OS plugins, beside the firewalls, its icon the globe. Its page has Main (the firewall serving
+the tab, the capture, the GeoIP file) and the World Wide Web tab, asked every two seconds while it is shown:
+
+- **The traffic watched now**: every TCP and UDP packet at the adapter of this machine's way out, its headers alone,
+  counted and never kept, while the tab is shown and for 20 s after (or all the time the platform runs, on the
+  Watching the traffic switch). Through Npcap on Windows and libpcap on Linux, never asking for a password: a capture
+  that cannot run says why and how.
+- **Places**: each public network placed by the GeoIP file on this machine (DB-IP's IP to City Lite, its ASN Lite file
+  beside it); no address is sent anywhere. Home is the place you set (LIMINAL_HOME_PLACE), else this network's public
+  address, asked of OpenDNS's and Google's name servers and placed by the file.
+- **The busiest ports**, charted and tabled, and **the routes** traced to the hosts this machine talks with.
+- **The hosts recorded**: each program's remote hosts by place, filtered by program, port, direction and when they were
+  last seen, as the firewall recorded them.
+- **The internet's infrastructure**: data centres, exchange points, cables, backbone networks, airports and cities,
+  drawn from the data sets you download.
+
+## What it asks of a firewall, and why
+
+What only a firewall knows, the plugin asks through the platform; it imports no other plugin. The firewall serving the
+tab is the one `LIMINAL_WWW_FIREWALL` names (one of its settings, kept through your login), else the first attached
+that answers: firewall-windows on Windows, firewall-linux inside a Linux's platform. One that refuses is passed over
+for the next. With none, the tab draws the traffic it captures alone and says why.
+
+| It asks | What for |
+|---|---|
+| `netstat_seen` | the socket table's reading now: the open connections it watches and traces |
+| `hosts_found` | the hosts recorded, for the globe's hosts view |
+| `hosts_routes` | the routes traced before, read back |
+| `hosts_keep_route` | a route traced, kept in the hosts database |
+| `hosts_keep_places` | the places its GeoIP files gave the hosts recorded, kept with them |
+| `hosts_clear_places` | the places of a GeoIP file removed, cleared from the hosts recorded |
+| `capture_unseen` | on Linux, what an XDP program drops before the capture sees it |
+
+The three changes are asked only by another plugin, never by a page. It offers one service back, `places`: the GeoIP
+places of up to 2,000 addresses, nothing private or local placed, which a firewall's Netstat tab asks for its place
+column. No lock is held while asking, and no service asks back, so the two cannot wait on each other.
+
+## What it downloads, only on your word
+
+Nothing is downloaded until you say so, each as a job with its size, its host and its licence said first and the licence
+accepted in a second confirmation, kept in your own login store:
+
+- DB-IP's IP to City Lite and ASN Lite files (CC BY 4.0), from download.db-ip.com, this month's or last month's;
+  IPinfo Lite is named and not offered.
+- The globe's data sets: OpenStreetMap's through the Overpass API (ODbL), Wikidata's (CC0), EMODnet's cable routes
+  (CC BY 4.0), the Internet Topology Zoo (CC BY 4.0), OurAirports (public domain) and GeoNames (CC BY 4.0).
+- IANA's RDAP bootstrap files, to name the networks of the routers on a route.
+
+Every outside host it reaches is named in its own `apis.py` (with `windows.py` and `linux.py`), never in the library.
+Those cards and data were moved word for word from the two firewalls when the tab left them.
+
+## Settings
+
+`LIMINAL_HOME_PLACE` (the globe's home: "lat,lon[,label]"), `LIMINAL_TRAFFIC_WATCHING` (shown or always) and
+`LIMINAL_WWW_FIREWALL` (the firewall serving the tab), each optional and set on its page. The first two, the GeoIP
+sources chosen and each licence accepted keep the names they had on the firewalls, and its files are where they were
+(the GeoIP files in the data folder, the infrastructure's layers, composite.db): nothing kept is lost.
+
+## Tests
+
+`python -m pytest -q`, on stand-ins: the platform is a real app of the library, the firewall a stand-in on the
+library's Firewall base, the capture, the socket table and the downloads stand-ins, and the GeoIP file a tiny one
+written by the tests. Nothing is captured, downloaded, traced or looked up, and no process is started.
