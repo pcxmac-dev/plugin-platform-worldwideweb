@@ -40,7 +40,8 @@ def test_what_it_shares_is_sound_its_tab_its_asks_and_its_service():
     assert [t.id for t in p.TABS] == ["world"]
     assert set(internal.declared(p, "SERVICE_HOOKS")) == {"places"}
     assert {row[1] for row in p.ASKS} == {"netstat_seen", "hosts_found", "hosts_routes", "hosts_keep_route",
-                                          "hosts_keep_places", "hosts_clear_places", "capture_unseen"}
+                                          "hosts_keep_places", "hosts_clear_places", "capture_unseen",
+                                          "rules_covering"}
     assert all(row[0] == "" for row in p.ASKS)  # whichever firewall offers it: it imports none
 
 

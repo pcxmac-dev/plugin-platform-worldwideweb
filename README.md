@@ -45,6 +45,7 @@ for the next. With none, the tab draws the traffic it captures alone and says wh
 | `hosts_keep_places` | the places its GeoIP files gave the hosts recorded, kept with them |
 | `hosts_clear_places` | the places of a GeoIP file removed, cleared from the hosts recorded |
 | `capture_unseen` | on Linux, what an XDP program drops before the capture sees it |
+| `rules_covering` | the rules covering a port of the ten busiest here, told in the port's pick (asked again after 30 s) |
 
 The three changes are asked only by another plugin, never by a page. It offers one service back, `places`: the GeoIP
 places of up to 2,000 addresses, nothing private or local placed, which a firewall's Netstat tab asks for its place

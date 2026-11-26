@@ -10,8 +10,9 @@ library's `WorldWideWeb` base, `SECTION = "os"`, `ICON = "globe"`, `order = 712`
   Linux), placed by the GeoIP files on this machine, the busiest ports, the routes traced, the hosts recorded by
   program, port, direction and time, the internet's infrastructure, the GeoIP sources table and the watching's switch.
 - **What it asks of a firewall**, through the platform, importing none: `netstat_seen`, `hosts_found`, `hosts_routes`,
-  `hosts_keep_route`, `hosts_keep_places`, `hosts_clear_places`, and on Linux `capture_unseen`. The firewall serving it
-  is the one `LIMINAL_WWW_FIREWALL` names, else the first that answers; with none, the traffic alone and why.
+  `hosts_keep_route`, `hosts_keep_places`, `hosts_clear_places`, `rules_covering` (a busiest port's rules, told in its
+  pick), and on Linux `capture_unseen`. The firewall serving it is the one `LIMINAL_WWW_FIREWALL` names, else the
+  first that answers; with none, the traffic alone and why.
 - **`places`**, the one service it offers: the GeoIP places of up to 2,000 addresses, for a firewall's Netstat tab.
 - **Its cards and data**, moved word for word: Windows' (Npcap, DB-IP, OpenDNS, Google, the data sets' sources) from
   firewall-windows' apis.py, Linux's (libpcap, DB-IP, OpenDNS, Google, the data sets' sources) from firewall-linux's;
