@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 # the library it plugs into: liminal-libs 1.105.0's WorldWideWeb base (machines/worldweb.py: the tab, moved there from
 # the Firewall base, and what it asks of a firewall through the platform), with the GeoIP reader ([geo]); 1.106.0's
-# routes on real infrastructure (the short lit links, the hubs named; provisional: numbered again at landing)
+# routes on real infrastructure (the short lit links, the hubs named)
 dependencies = ["liminal-libs[geo]>=1.106.0"]
 
 [project.optional-dependencies]

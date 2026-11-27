@@ -1,10 +1,10 @@
 # Changelog
 
-## 0.2.0 (2026-11-26; provisional: numbered again at landing)
+## 0.2.0 (2026-11-26)
 
 The routes on real infrastructure, their cities and hubs named (the Monday list's item 27; the user, 2026-11-22: "the
 straightlines are meaningless, they need to show the cities that the lines go to, the hubs, the fiber bones, etc.").
-Floor: liminal-libs 1.106.0 (provisional), whose World Wide Web base does it; nothing of the plugin's own changes but
+Floor: liminal-libs 1.106.0, whose World Wide Web base does it; nothing of the plugin's own changes but
 its floor and its words.
 
 - **The tab's globe**: a route is drawn along the installed lines alone, and off them only its short links into its
