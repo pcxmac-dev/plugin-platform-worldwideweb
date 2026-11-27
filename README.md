@@ -9,7 +9,7 @@ World Wide Web tab "as a plugin of its own".
 
 Until liminal-libs 1.105.0 the tab was the firewalls' (firewall-windows from 0.6.0, firewall-linux from 0.8.0), drawn by
 the library's Firewall base. It is this plugin's now, built on the library's `WorldWideWeb` base
-(`liminal_libs.machines.worldweb`); it needs liminal-libs 1.107.0 with its geo extra (maxminddb, which reads the GeoIP
+(`liminal_libs.machines.worldweb`); it needs liminal-libs 1.108.0 with its geo extra (maxminddb, which reads the GeoIP
 files). The firewalls keep their rules, their Netstat tab and the hosts' recording, and nothing of the tab
 (firewall-windows 0.11.0, firewall-linux 0.14.0: the user, 2026-11-26, "Delete now").
 

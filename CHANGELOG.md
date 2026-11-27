@@ -4,7 +4,7 @@
 
 Street maps on the globe (the Monday list's item 25; the user, 2026-11-22: "the street maps should account for all
 states/counties/countries/ and cities world wide", "so the world map should look a lot more detailed"; 2026-11-26:
-"From 64x" and "Your area only"). Floor: liminal-libs 1.107.0, whose World Wide Web base draws and reads them. Five data
+"From 64x" and "Your area only"). Floor: liminal-libs 1.108.0, whose World Wide Web base draws and reads them. Five data
 sets at the end of `INFRASTRUCTURE` (their pages read on 2026-11-26, `VERIFIED_MAPS`, nothing downloaded), the same in
 `windows.py` and `linux.py`, each downloaded only on your click with its size and its licence first:
 

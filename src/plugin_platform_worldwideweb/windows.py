@@ -628,7 +628,7 @@ GLOBE2_SETS = (
      "about": "EchoStar XVII (Jupiter 1), XIX (Jupiter 2) and XXIV (Jupiter 3), geostationary, each its full cap"},
 )
 
-# liminal-libs 1.107.0 (Monday list item 25, street maps on the globe; the user, 2026-11-26: "From 64x" and "Your area
+# liminal-libs 1.108.0 (Monday list item 25, street maps on the globe; the user, 2026-11-26: "From 64x" and "Your area
 # only"): the countries' and the states' names and the states' boundaries (Natural Earth, public domain), the counties'
 # names and the cities and towns (GeoNames, CC BY 4.0), and a region's major roads, buildings and counties' boundaries
 # round your home place and each region you add (OpenStreetMap through the Overpass API, ODbL), each downloaded on your
@@ -791,7 +791,7 @@ INFRASTRUCTURE = (
      "size": 3_400_000, "wait": 120,
      "about": "the cities of 15,000 people or more: named on the globe, and routers' names read with them"},
     *GLOBE2_SETS,  # liminal-libs 1.104.0: fibre, roads and railways, backbones, RIPE Atlas, the satellites
-    *MAPS_SETS,  # liminal-libs 1.107.0: the map's names, boundaries, towns, roads and buildings
+    *MAPS_SETS,  # liminal-libs 1.108.0: the map's names, boundaries, towns, roads and buildings
 )
 
 OVERPASS_API = Api(
@@ -841,7 +841,7 @@ OVERPASS_API = Api(
                       "version as its User-Agent")),
         Area("A region's roads and buildings", "the ways in a box, in XML, a piece at a time",
              OVERPASS_DOC + "targets/formats.html",
-             covered=("liminal-libs 1.107.0: a region 20 km across round your home place or one you add, its major "
+             covered=("liminal-libs 1.108.0: a region 20 km across round your home place or one you add, its major "
                       "roads, buildings and counties' boundaries (out tags geom, in XML), in pieces of 0.05 degrees "
                       "asked one after another, each read as it comes")),
         Area("Other outputs", "CSV, counts, and objects made by convert", OVERPASS_DOC + "targets/formats.html"),
@@ -1079,7 +1079,7 @@ GEONAMES_API = Api(
              covered="the file, asked once on your click: every city in it, the most people first"),
         Area("The towns and the counties", "the places of 500 people or more (cities500.zip) and the second-order "
              "divisions' names (admin2Codes.txt)", "https://download.geonames.org/export/dump/",
-             covered=("liminal-libs 1.107.0: both files on one click, the towns drawn from 32x by their people and "
+             covered=("liminal-libs 1.108.0: both files on one click, the towns drawn from 32x by their people and "
                       "each county named at the middle of its towns from 16x")),
         Area("Its other files", "all its places, by country, and the other towns' files",
              "https://download.geonames.org/export/dump/"),
@@ -1138,7 +1138,7 @@ NATURAL_EARTH_API = Api(
         Area("Countries and states", "the countries and the states and provinces at 1:10m, their names, label "
              "points and ranks, and the states' boundary lines", NATURAL_EARTH_SITE
              + "downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
-             covered=("liminal-libs 1.107.0: the countries' and the states' names at their label points, from the "
+             covered=("liminal-libs 1.108.0: the countries' and the states' names at their label points, from the "
                       "zoom their ranks say (their records alone read), and the states' boundary lines")),
         Area("The rest of its map", "places, rivers, relief and more, at 1:10m, 1:50m and 1:110m",
              NATURAL_EARTH_SITE + "downloads/"),

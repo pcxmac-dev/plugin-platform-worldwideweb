@@ -18,7 +18,7 @@ from liminal_libs.sources.apis import problems
 from plugin_platform_worldwideweb import WorldWideWebPlugin, apis, linux, windows
 
 # the data sets' digest (sha256 of INFRASTRUCTURE as canonical JSON: sorted keys, no spaces, UTF-8), as both firewalls'
-# tests pinned it (firewall-windows 0.10.0, firewall-linux 0.13.0: nineteen data sets); 0.3.0 (liminal-libs 1.107.0,
+# tests pinned it (firewall-windows 0.10.0, firewall-linux 0.13.0: nineteen data sets); 0.3.0 (liminal-libs 1.108.0,
 # Monday list item 25): twenty-four, the map's five after them, this plugin's alone
 INFRASTRUCTURE_SHA256 = "63cb77f1560e273a8b1dc1afa3c5dcff2e71a65d75024839a9406b019b5f9d11"
 FIREWALLS_SHA256 = "15a12e765ec87d2314e9510c29d62e600901001d7600a122a9d0c09774f48e8a"  # the nineteen
@@ -52,7 +52,7 @@ def test_the_nineteen_data_sets_are_both_firewalls_and_their_digest_is_the_one_t
                    "afterfibre", "ne-roads", "ne-railways", "ne-roads-na", "topohub-world", "atlas-probes",
                    "atlas-traceroutes", "atlas-traceroutes6", "celestrak-starlink", "celestrak-oneweb",
                    "celestrak-hughesnet",
-                   # liminal-libs 1.107.0: the map's names, boundaries, towns, roads and buildings
+                   # liminal-libs 1.108.0: the map's names, boundaries, towns, roads and buildings
                    "ne-countries", "ne-states", "ne-state-lines", "geonames-places", "osm-streets"]
     assert digest(list(cards.INFRASTRUCTURE)) == INFRASTRUCTURE_SHA256 == digest(list(apis.INFRASTRUCTURE))
     assert digest(list(cards.INFRASTRUCTURE[:19])) == FIREWALLS_SHA256  # the nineteen both firewalls pinned, as were
@@ -235,7 +235,7 @@ def test_the_sgp4_wheel_pinned_is_this_machines_on_linux():
 
 
 def test_the_maps_data_sets_are_read_by_the_library_with_their_sizes_licences_and_credits_said_first(cards, tmp_path):
-    """0.3.0 (liminal-libs 1.107.0, Monday list item 25; the user, 2026-11-26: "From 64x" and "Your area only"): the
+    """0.3.0 (liminal-libs 1.108.0, Monday list item 25; the user, 2026-11-26: "From 64x" and "Your area only"): the
     countries' and the states' names and the states' boundaries (Natural Earth, public domain), the towns and the
     counties (GeoNames, CC BY 4.0, two files on one click), and a region's roads and buildings round a place
     (OpenStreetMap through the Overpass API, ODbL, its credit drawn while they are), each offered with its size and

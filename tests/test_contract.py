@@ -11,6 +11,7 @@ from pathlib import Path
 import plugin_platform_worldwideweb as module
 from liminal_libs import internal
 from liminal_libs.machines.worldweb import WorldWideWeb
+from liminal_libs.sources import conformance
 from liminal_libs.sources.conformance import assert_module_conforms
 from liminal_libs.ui import STATIC
 
@@ -25,6 +26,22 @@ def test_it_conforms_to_the_class_contract():
     assert all(p.apis and p.interface()["apis"] == [a.name for a in p.apis] for p in found)
     p = module.MACHINE
     assert isinstance(p, WorldWideWeb) and p.title == "World Wide Web" and len(p.about) <= 120
+
+
+
+def test_every_hook_it_answers_says_who_may_ask_it_closed_by_default():
+    """0.3.0 (liminal-libs 1.108.0, on 1.107.0's closed default): every hook it answers is declared for its audience,
+    so conformance warns of nothing, on both systems: its reads anyone's, every change and download its page's alone
+    (a region added round a place and a data set removed among them, the second now also editing the regions)."""
+    for system in ("win32", "linux"):
+        p = module.WorldWideWebPlugin(system)
+        assert conformance.warnings(p) == [], system
+        audiences = {hook: a["audience"] for hook, a in internal.audiences(p).items()}
+        assert all(internal.audiences(p)[h]["declared"] for h in audiences)
+        assert {h for h, a in audiences.items() if a == "read"} == {"places", "present", "status", "world",
+                                                                     "world_layer", "world_sky"}
+        assert audiences["world_region"] == audiences["world_layer_remove"] == audiences["world_layer_get"] == "page"
+        assert "plugin" not in audiences.values()
 
 
 def test_it_is_drawn_under_the_os_plugins_beside_the_firewalls_with_the_globe():
@@ -47,7 +64,7 @@ def test_what_it_shares_is_sound_its_tab_its_asks_and_its_service():
 
 def test_its_version_is_pyprojects_and_its_floor_the_library_with_the_base():
     assert module.__version__ == PYPROJECT["project"]["version"] == module.MACHINE.version == "0.3.0"
-    assert PYPROJECT["project"]["dependencies"] == ["liminal-libs[geo]>=1.107.0"]  # 1.107.0: the street maps
+    assert PYPROJECT["project"]["dependencies"] == ["liminal-libs[geo]>=1.108.0"]  # 1.108.0: the street maps
     assert PYPROJECT["project"]["entry-points"]["liminal.providers"] == {"worldwideweb": "plugin_platform_worldwideweb"}
 
 
