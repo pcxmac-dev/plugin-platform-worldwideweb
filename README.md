@@ -9,7 +9,7 @@ World Wide Web tab "as a plugin of its own".
 
 Until liminal-libs 1.105.0 the tab was the firewalls' (firewall-windows from 0.6.0, firewall-linux from 0.8.0), drawn by
 the library's Firewall base. It is this plugin's now, built on the library's `WorldWideWeb` base
-(`liminal_libs.machines.worldweb`); it needs liminal-libs 1.105.0 with its geo extra (maxminddb, which reads the GeoIP
+(`liminal_libs.machines.worldweb`); it needs liminal-libs 1.106.0 with its geo extra (maxminddb, which reads the GeoIP
 files). The firewalls keep their rules, their Netstat tab and the hosts' recording, and nothing of the tab
 (firewall-windows 0.11.0, firewall-linux 0.14.0: the user, 2026-11-26, "Delete now").
 
@@ -34,7 +34,12 @@ the tab, the capture, the GeoIP file) and the World Wide Web tab, asked every tw
 - **Places**: each public network placed by the GeoIP file on this machine (DB-IP's IP to City Lite, its ASN Lite file
   beside it); no address is sent anywhere. Home is the place you set (LIMINAL_HOME_PLACE), else this network's public
   address, asked of OpenDNS's and Google's name servers and placed by the file.
-- **The busiest ports**, charted and tabled, and **the routes** traced to the hosts this machine talks with.
+- **The busiest ports**, charted and tabled, and **the routes** traced to the hosts this machine talks with, drawn
+  along the installed lines alone (as a heat map, violet to red by how often), off them only the short link from
+  where they end into a place or into this machine (lit, 150 km at most); a place they do not reach shows its dot.
+  The hubs each route passes (landing stations, exchange points, data centres, backbones' cities, cities) are named
+  on the globe, larger and brighter with the traffic through them, and a route or a hub picked is told in the
+  right-hand panel.
 - **The hosts recorded**: each program's remote hosts by place, filtered by program, port, direction and when they were
   last seen, as the firewall recorded them.
 - **The internet's infrastructure**: data centres, exchange points, cables, backbone networks, airports and cities,

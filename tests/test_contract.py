@@ -46,8 +46,8 @@ def test_what_it_shares_is_sound_its_tab_its_asks_and_its_service():
 
 
 def test_its_version_is_pyprojects_and_its_floor_the_library_with_the_base():
-    assert module.__version__ == PYPROJECT["project"]["version"] == module.MACHINE.version == "0.1.0"
-    assert PYPROJECT["project"]["dependencies"] == ["liminal-libs[geo]>=1.105.0"]
+    assert module.__version__ == PYPROJECT["project"]["version"] == module.MACHINE.version == "0.2.0"
+    assert PYPROJECT["project"]["dependencies"] == ["liminal-libs[geo]>=1.106.0"]  # the routes' hubs and links
     assert PYPROJECT["project"]["entry-points"]["liminal.providers"] == {"worldwideweb": "plugin_platform_worldwideweb"}
 
 

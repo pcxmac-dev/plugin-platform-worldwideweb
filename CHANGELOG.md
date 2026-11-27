@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.0 (2026-11-26; provisional: numbered again at landing)
+
+The routes on real infrastructure, their cities and hubs named (the Monday list's item 27; the user, 2026-11-22: "the
+straightlines are meaningless, they need to show the cities that the lines go to, the hubs, the fiber bones, etc.").
+Floor: liminal-libs 1.106.0 (provisional), whose World Wide Web base does it; nothing of the plugin's own changes but
+its floor and its words.
+
+- **The tab's globe**: a route is drawn along the installed lines alone, and off them only its short links into its
+  place and into this machine, lit, 150 km at most; a place its way does not reach on the lines shows its dot. A heat
+  always, an empty one where the routes fail, so the globe never draws a straight line.
+- **The hubs each route passes**, from this plugin's data sets once downloaded: the cable landing stations (OpenStreetMap's
+  submarine cables set), the exchange points (Wikidata's), the data centres (OpenStreetMap's), the backbones' points of
+  presence (the Topology Zoo's), the backbone model's cities (TopoHub's) and the cities (GeoNames'), each named on the
+  globe, larger and brighter with the traffic through it, and told in the right-hand panel when it or a route is picked.
+  Read by the cells the lines cross, never a layer whole.
+
 ## 0.1.0 (2026-11-26)
 
 The first release: the World Wide Web tab as a plugin of its own (Monday list item 33), moved from the firewalls

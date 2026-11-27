@@ -133,3 +133,21 @@ def test_the_sky_and_the_layers_by_area_are_the_plugins_tab_now(tmp_path):
     assert {"world_sky_get", "world_sky_remove"} <= set(web.PAGE_ONLY_HOOKS) and "world_sky" in web.READ_HOOKS
     assert not {"world_sky", "world_sky_get", "world_sky_remove", "world_layer"} & set(fw.interface()["hooks"])
     web.detach()
+
+
+def test_the_globe_has_a_heat_always_and_a_data_set_for_every_kind_of_hub(tmp_path):
+    """liminal-libs 1.106.0 (the Monday list's item 27): the tab's globe always has a heat, an empty one with nothing
+    traced (no straight line drawn), and its hubs; each kind of hub the library names a route by is fed by one of this
+    plugin's data sets, so every kind can be downloaded here."""
+    from liminal_libs.machines import network
+
+    from plugin_platform_worldwideweb import apis
+    fw = StandInFirewall()
+    app, web = platform(fw)
+    g = page(app, "worldwideweb", "world")["globe"]
+    assert g["heat"] == [] and g["heat_by"] == "connections" and g.get("hubs", []) == []
+    feeds = {"landings": "osm-cables", "exchanges": "wikidata", "datacentres": "osm-datacentres",
+             "pops": "topology-zoo", "modelcities": "topohub-world", "cities": "geonames-cities"}
+    assert set(feeds) == set(network.HUB_LAYERS)
+    assert set(feeds.values()) <= {d["id"] for d in apis.INFRASTRUCTURE}
+    web.detach()
