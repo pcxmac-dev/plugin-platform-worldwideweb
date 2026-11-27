@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (2026-11-26, provisional)
+## 0.3.0 (2026-11-26)
 
 Street maps on the globe (the Monday list's item 25; the user, 2026-11-22: "the street maps should account for all
 states/counties/countries/ and cities world wide", "so the world map should look a lot more detailed"; 2026-11-26:
