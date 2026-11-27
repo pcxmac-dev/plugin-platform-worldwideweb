@@ -8,7 +8,9 @@ plugin's now, built on the library's WorldWideWeb base (liminal_libs.machines.wo
 runs: the traffic watched at this machine's adapter while the tab is shown (or all the time, on your switch), each
 place placed by the GeoIP files on this machine (downloaded only on your word, their licences accepted first), the
 busiest ports, the routes traced to the hosts this machine talks with, each program's hosts as a firewall recorded them,
-and the internet's infrastructure drawn from the data sets you download.
+the internet's infrastructure drawn from the data sets you download, and (liminal-libs 1.104.0) the satellites of
+Starlink, OneWeb and HughesNet in the sky, placed with the sgp4 package once you download it, their orbits refreshed
+by themselves while the tab is open.
 
 What only a firewall knows it asks of one through the platform (a plugin never imports another): the socket table's
 reading, the hosts recorded, the routes kept, a route traced kept, the places it looked up kept; on Linux, what an XDP
@@ -63,6 +65,7 @@ class WorldWideWebPlugin(WorldWideWeb):
         said = cards.for_system(system or _platform())
         self.apis = said["apis"]
         self.GEOIP_LICENCE, self.GEOIP_ASN_LICENCE = said["licence"], said["asn_licence"]
+        self.SKY_PACKAGE = said["sky"]  # liminal-libs 1.104.0: the sgp4 wheel this system pins for its machine
         self._cards = said
 
     def present(self) -> bool:

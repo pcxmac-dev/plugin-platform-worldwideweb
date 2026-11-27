@@ -5,8 +5,9 @@ loaded and no route asked (capture.load_pcap, world.route_address, netpath.lan_a
 (dns.query), nothing downloaded (world.fetch_url, urllib.request.urlopen), no process started (subprocess.Popen), no
 route traced and no router looked up (netpath's probes, the routes' and the lookups' threads), and the socket table never
 read for real (sockets.read): each reach fails the test, noted too so a reach inside a thread is seen. The data folder's
-geoip/, the hosts database and the infrastructure layers' folder are the test's own (tmp_path); the hosts are recorded
-only while a tab is shown (LIMINAL_HOSTS_RECORDING "shown" in this process, which wins over a saved one). Not inside
+geoip/, the hosts database, the infrastructure layers' folder and (liminal-libs 1.104.0) the sgp4 package's packages/
+are the test's own (tmp_path); the hosts are recorded only while a tab is shown (LIMINAL_HOSTS_RECORDING "shown" in
+this process, which wins over a saved one). Not inside
 WSL (world.under_wsl, sockets.under_wsl), no init known (world._init), and the system the test names (`system` on the
 plugin), Windows by default. Each WorldView a test makes is stopped after it, and no watching thread is left."""
 from __future__ import annotations
@@ -19,7 +20,7 @@ import urllib.request
 import pytest
 
 import plugin_platform_worldwideweb as plugin_module
-from liminal_libs import capture, dns, geo, hostbook, netpath, sockets
+from liminal_libs import capture, dns, geo, hostbook, layout, netpath, sockets
 from liminal_libs.machines import infrastructure, lookups, routes, world
 from liminal_libs.machines.world import WorldView
 
@@ -62,6 +63,8 @@ def nothing_real(monkeypatch, tmp_path):
     monkeypatch.setattr(hostbook, "path", lambda: tmp_path / "liminal-data" / hostbook.FOLDER / hostbook.FILE)
     monkeypatch.setattr(hostbook, "_BOOKS", {})
     monkeypatch.setattr(infrastructure, "folder", lambda: tmp_path / "liminal-data" / infrastructure.FOLDER)
+    # liminal-libs 1.104.0's sky: the sgp4 package's folder (packages/ in the data folder) the test's own
+    monkeypatch.setattr(layout, "data_dir", lambda: tmp_path / "liminal-data")
     monkeypatch.setattr(world, "under_wsl", lambda *args, **kwargs: None)
     monkeypatch.setattr(sockets, "under_wsl", lambda *args, **kwargs: None)
     monkeypatch.setattr(world, "_init", lambda: "")

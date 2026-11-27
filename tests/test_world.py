@@ -12,6 +12,7 @@ import pytest
 
 from liminal_libs import geo
 from liminal_libs.capture import ACK, SYN
+from liminal_libs.machines import geosources
 from liminal_libs.machines.world import LicenceRefused
 from liminal_libs.machines.worldweb import HOME_PLACE_VAR
 
@@ -108,4 +109,27 @@ def test_on_linux_the_capture_is_libpcaps(tmp_path):
     app, web = platform(StandInFirewall("firewall-linux"), plugin=web)
     page(app, "worldwideweb", "world")
     assert "libpcap (packet capture)" in web.api_facts()
+    web.detach()
+
+
+def test_the_sky_and_the_layers_by_area_are_the_plugins_tab_now(tmp_path):
+    """liminal-libs 1.104.0's sky, moved with the tab: the globe names the satellites' hook (world_sky) and its
+    constellations in the data sets' order, the sgp4 package is offered beside the data sets, its places say they need
+    it until it is downloaded, and its download and removal are the page's alone; the layers are read by area. None
+    of it is a firewall's any more."""
+    fw = StandInFirewall()
+    app, web = platform(fw)
+    out = page(app, "worldwideweb", "world")
+    g = out["globe"]
+    assert g["layer_hook"] == "world_layer" and g["layer_area"] is True
+    assert g["sky"]["hook"] == "world_sky" and [c["id"] for c in g["sky"]["constellations"]] == [
+        "starlink", "oneweb", "hughesnet"]
+    assert "world-sky-package" in {f["id"] for f in out["forms"]}
+    assert "sgp4" in page(app, "worldwideweb", "world_sky", 0)["needs"]  # nothing placed without the package
+    with pytest.raises(geosources.NotAsked):
+        web.world_sky_get(True)  # not asked from the page: refused inside the hook too
+    with pytest.raises(geosources.NotAsked):
+        web.world_sky_remove()
+    assert {"world_sky_get", "world_sky_remove"} <= set(web.PAGE_ONLY_HOOKS) and "world_sky" in web.READ_HOOKS
+    assert not {"world_sky", "world_sky_get", "world_sky_remove", "world_layer"} & set(fw.interface()["hooks"])
     web.detach()
