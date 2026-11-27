@@ -1,9 +1,11 @@
 # Changelog
 
-## 0.1.0 (at landing)
+## 0.1.0 (2026-11-26)
 
 The first release: the World Wide Web tab as a plugin of its own (Monday list item 33), moved from the firewalls
-(firewall-windows 0.9.0, firewall-linux 0.12.0) when liminal-libs 1.105.0 took it out of the Firewall base. Built on the
+(firewall-windows 0.10.0, firewall-linux 0.13.0) when liminal-libs 1.105.0 took it out of the Firewall base; the
+firewalls keep nothing of it from firewall-windows 0.11.0 and firewall-linux 0.14.0 (the user, 2026-11-26: "Delete
+now"). Floor: liminal-libs 1.105.0, with its geo extra. Built on the
 library's `WorldWideWeb` base, `SECTION = "os"`, `ICON = "globe"`, `order = 712`, on Windows and on Linux.
 
 - **The tab**, as the firewalls had it: the traffic watched at this machine's adapter (Npcap on Windows, libpcap on
@@ -18,6 +20,11 @@ library's `WorldWideWeb` base, `SECTION = "os"`, `ICON = "globe"`, `order = 712`
   firewall-windows' apis.py, Linux's (libpcap, DB-IP, OpenDNS, Google, the data sets' sources) from firewall-linux's;
   what both named alike (the GeoIP sources, the data sets, the RDAP bootstrap files, the name servers, DB-IP's
   addresses and credit) named once, the two copies checked alike.
+- **The globe's newer sources and the sky** (liminal-libs 1.104.0's, firewall-windows 0.10.0's and firewall-linux
+  0.13.0's, moved word for word): Natural Earth, AfTerFibre, TopoHub, RIPE Atlas, CelesTrak and the sgp4 package, each
+  system's cards (GLOBE2), their data sets at the end of INFRASTRUCTURE (the nineteen's digest pinned, the same the
+  firewalls pinned), and the sgp4 wheel each system pins (`SKY_PACKAGE`). The satellites are the tab's (world_sky; the
+  package's download and removal page-only), and each layer is read by area as the globe comes nearer.
 - **Main**: the firewall serving the tab, the firewalls attached that can, the capture and the GeoIP file.
 - Settings and files keep their names: LIMINAL_HOME_PLACE, LIMINAL_TRAFFIC_WATCHING, the GeoIP sources chosen and the
   licences accepted; the GeoIP files, the infrastructure's layers and composite.db.

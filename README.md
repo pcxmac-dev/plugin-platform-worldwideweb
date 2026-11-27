@@ -9,7 +9,18 @@ World Wide Web tab "as a plugin of its own".
 
 Until liminal-libs 1.105.0 the tab was the firewalls' (firewall-windows from 0.6.0, firewall-linux from 0.8.0), drawn by
 the library's Firewall base. It is this plugin's now, built on the library's `WorldWideWeb` base
-(`liminal_libs.machines.worldweb`). The firewalls keep their rules, their Netstat tab and the hosts' recording.
+(`liminal_libs.machines.worldweb`); it needs liminal-libs 1.105.0 with its geo extra (maxminddb, which reads the GeoIP
+files). The firewalls keep their rules, their Netstat tab and the hosts' recording, and nothing of the tab
+(firewall-windows 0.11.0, firewall-linux 0.14.0: the user, 2026-11-26, "Delete now").
+
+## What it holds
+
+- The tab's page and hooks (the library's base), and this plugin's own names for what the tab reaches: its cards,
+  each system's (`windows.py`: Npcap; `linux.py`: libpcap and the right to capture, CAP_NET_RAW alone for the
+  platform alone), and what both name alike once (`apis.py`): DB-IP's files and the GeoIP sources, OpenDNS's and
+  Google's name servers, IANA's RDAP bootstrap files, and the globe's data sets (`INFRASTRUCTURE`, their digest
+  pinned in `tests/test_globe_sets.py`, the same the two firewalls pinned).
+- The sgp4 package's pin for this machine (`SKY_PACKAGE`): the wheel PyPI gives for this system, its sum, its licence.
 
 ## What it shows
 
@@ -27,7 +38,12 @@ the tab, the capture, the GeoIP file) and the World Wide Web tab, asked every tw
 - **The hosts recorded**: each program's remote hosts by place, filtered by program, port, direction and when they were
   last seen, as the firewall recorded them.
 - **The internet's infrastructure**: data centres, exchange points, cables, backbone networks, airports and cities,
-  drawn from the data sets you download.
+  fibre on land in Africa (AfTerFibre) with Natural Earth's roads and railways drawn dashed as its stand-ins, TopoHub's
+  backbones and RIPE Atlas's probes and newest traceroutes, drawn from the data sets you download and kept in the
+  plugin's own `infrastructure/infrastructure.db`, each layer read by area as the globe comes nearer.
+- **The sky**: the satellites of Starlink, OneWeb and HughesNet, their orbits from CelesTrak, placed with the sgp4
+  package once you download it, each footprint at 25 degrees of elevation; refreshed by themselves every 2 hours at
+  the soonest, only while the tab is open.
 
 ## What it asks of a firewall, and why
 
@@ -59,7 +75,11 @@ accepted in a second confirmation, kept in your own login store:
 - DB-IP's IP to City Lite and ASN Lite files (CC BY 4.0), from download.db-ip.com, this month's or last month's;
   IPinfo Lite is named and not offered.
 - The globe's data sets: OpenStreetMap's through the Overpass API (ODbL), Wikidata's (CC0), EMODnet's cable routes
-  (CC BY 4.0), the Internet Topology Zoo (CC BY 4.0), OurAirports (public domain) and GeoNames (CC BY 4.0).
+  (CC BY 4.0), the Internet Topology Zoo (CC BY 4.0), OurAirports (public domain) and GeoNames (CC BY 4.0); and
+  liminal-libs 1.104.0's: AfTerFibre (its licence unconfirmed, said so), Natural Earth (public domain), TopoHub (no
+  licence stated for its data, said so), RIPE Atlas (its terms 3.5, non-commercial) and CelesTrak (no licence stated;
+  its usage policy kept).
+- The sgp4 package (MIT), the wheel pinned for this machine from PyPI, its sum checked; removed on your word.
 - IANA's RDAP bootstrap files, to name the networks of the routers on a route.
 
 Every outside host it reaches is named in its own `apis.py` (with `windows.py` and `linux.py`), never in the library.
