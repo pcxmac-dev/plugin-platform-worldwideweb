@@ -627,6 +627,80 @@ GLOBE2_SETS = (
      "queries": [f"CATNR={n}&FORMAT=csv" for n in HUGHESNET], "size": 3_000,
      "about": "EchoStar XVII (Jupiter 1), XIX (Jupiter 2) and XXIV (Jupiter 3), geostationary, each its full cap"},
 )
+
+# liminal-libs 1.107.0 (Monday list item 25, street maps on the globe; the user, 2026-11-26: "From 64x" and "Your area
+# only"): the countries' and the states' names and the states' boundaries (Natural Earth, public domain), the counties'
+# names and the cities and towns (GeoNames, CC BY 4.0), and a region's major roads, buildings and counties' boundaries
+# round your home place and each region you add (OpenStreetMap through the Overpass API, ODbL), each downloaded on your
+# click with its size and its licence first. Their pages were read on 2026-11-26 (`VERIFIED_MAPS`), nothing
+# downloaded: Natural Earth's countries page (ne_10m_admin_0_countries.zip, 4.7 MB, 5.1.1), its states and provinces
+# page (ne_10m_admin_1_states_provinces.zip, 14.22 MB, 5.1.1; ne_10m_admin_1_states_provinces_lines.zip, 5.72 MB,
+# 5.1.0) and its terms of use; GeoNames' export folder (cities500.zip, 13 MB, some 185,000 places; admin2Codes.txt,
+# 2.3 MB) and its readme; the Overpass API's commons (about 10,000 queries and 1 GB a day) and its output formats.
+# The label points' fields (LABEL_X, LABEL_Y, MIN_LABEL; longitude, latitude, min_label) are Natural Earth's own
+# names of them; a file without them is refused in words when it is read, nothing kept.
+VERIFIED_MAPS = "2026-11-26"
+NATURAL_EARTH_COUNTRIES = NATURAL_EARTH_DOWNLOAD + "ne_10m_admin_0_countries.zip"  # 4.7 MB, 5.1.1 (2026-11-26)
+NATURAL_EARTH_STATES = NATURAL_EARTH_DOWNLOAD + "ne_10m_admin_1_states_provinces.zip"  # 14.22 MB, 5.1.1
+NATURAL_EARTH_STATE_LINES = NATURAL_EARTH_DOWNLOAD + "ne_10m_admin_1_states_provinces_lines.zip"  # 5.72 MB, 5.1.0
+GEONAMES_PLACES = "https://download.geonames.org/export/dump/cities500.zip"  # 13 MB (2026-11-26)
+GEONAMES_DIVISIONS = "admin2Codes.txt"  # beside it: 2.3 MB, the second-order divisions' names (2026-11-26)
+NATURAL_EARTH_MAP_LICENCE = (
+    "Natural Earth's data is in the public domain: its terms say every version of its map data on its website is, so "
+    "it may be used in any way, changed or not, commercial uses included, with no permission asked. No credit is "
+    "required; the page says \"Made with Natural Earth\", as Natural Earth suggests. These are its countries' and "
+    "states' names, placed where its records say a label goes and from the zoom its records rank them at, and its "
+    "states' and provinces' boundaries at 1:10m, which draw the borders as Natural Earth does: as they are on the "
+    "ground, not as every country claims them. The file is asked at the link Natural Earth publishes on its own site, "
+    "which sends it on once to naciscdn.org, Natural Earth's own CDN: no other host is followed. The data comes as it "
+    "is.")
+GEONAMES_PLACES_LICENCE = (
+    "GeoNames' data is free under the Creative Commons Attribution 4.0 licence (creativecommons.org/licenses/by/4.0): "
+    "it may be used, shared and adapted for any purpose, commercial uses included, as long as GeoNames is credited, "
+    "the licence is linked and changes are said. So wherever its towns and counties are drawn the page says "
+    "\"GeoNames\", linked to geonames.org. What is changed: a county (a second-order division) is named at the middle "
+    "of its towns in the cities' file, GeoNames giving it no place of its own, and one with no town there is not "
+    "named; a town is drawn from a zoom by its people. The two files are asked one after the other on the one click. "
+    "The data comes as it is.")
+OSM_REGION_LICENCE = (
+    ODBL + " What is asked: the major roads (motorway, trunk, primary, secondary and tertiary, and their links), the "
+    "buildings and the counties' boundaries (admin_level 6) of a region 20 km across round a place, your home place "
+    "as the globe knows it or one you added, each way's tags and the places of its points alone (no node ids, nothing "
+    "of who mapped it), in pieces of 0.05 degrees asked one after another of the public Overpass server, within its "
+    "usage policy (about 10,000 queries and 1 GB a day). Of each way only its name or its number is kept, its points "
+    "a metre apart at the nearest. The request holds the region's box and the kinds of way, never this machine's "
+    "address.")
+OSM_REGION_QUERY = ('[out:xml][timeout:120][bbox:{bbox}];(way["highway"~"^(motorway|trunk|primary|secondary|tertiary)'
+                    '(_link)?$"];way["building"];way["boundary"="administrative"]["admin_level"="6"];);out tags geom '
+                    'qt;')
+MAPS_SETS = (
+    {**NATURAL_EARTH, "id": "ne-countries", "title": "Countries' names", "layer": "countrynames",
+     "url": NATURAL_EARTH_COUNTRIES, "member": "ne_10m_admin_0_countries", "size": 4_700_000, "stand_in": False,
+     "licence": NATURAL_EARTH_MAP_LICENCE, "label": {"lon": "LABEL_X", "lat": "LABEL_Y", "rank": "MIN_LABEL"},
+     "about": ("every country's name at the place Natural Earth labels it, from the zoom it ranks it at: its records "
+               "alone are read, the borders being the globe's own")},
+    {**NATURAL_EARTH, "id": "ne-states", "title": "States' and provinces' names", "layer": "statenames",
+     "url": NATURAL_EARTH_STATES, "member": "ne_10m_admin_1_states_provinces", "size": 14_220_000,
+     "stand_in": False, "licence": NATURAL_EARTH_MAP_LICENCE,
+     "label": {"lon": "longitude", "lat": "latitude", "rank": "min_label"},
+     "about": "every state's and province's name, some 4,600, each from the zoom Natural Earth ranks it at"},
+    {**NATURAL_EARTH, "id": "ne-state-lines", "title": "States' and provinces' boundaries", "layer": "states",
+     "url": NATURAL_EARTH_STATE_LINES, "member": "ne_10m_admin_1_states_provinces_lines", "size": 5_720_000,
+     "stand_in": False, "licence": NATURAL_EARTH_MAP_LICENCE, "step": 0.01,
+     "about": "the boundaries between states and provinces at 1:10m, a point kept every 0.01 degrees"},
+    {"id": "geonames-places", "title": "Cities, towns and counties", "format": "geonames-places",
+     "url": GEONAMES_PLACES, "also": [GEONAMES_DIVISIONS], "source": "GeoNames", "licence_name": "CC BY 4.0",
+     "licence": GEONAMES_PLACES_LICENCE, "credit": GEONAMES_CREDIT, "size": 15_600_000, "most": 48 << 20,
+     "wait": 180,
+     "about": ("some 185,000 places of 500 people or more (cities from 32x), and the counties named at the middle of "
+               "their towns (16x): two files, 15.3 MB, on one click")},
+    {"id": "osm-streets", "title": "Major roads and buildings", "format": "osm-xml", "url": OVERPASS,
+     "query": OSM_REGION_QUERY, "region": {"km": 20, "piece": 0.05}, "source": "OpenStreetMap, through the Overpass "
+     "API", "licence_name": "ODbL 1.0", "licence": OSM_REGION_LICENCE, "credit": OSM_CREDIT, "size": 60_000_000,
+     "most": 128 << 20, "step": 0.00001, "wait": 150,
+     "about": ("a region 20 km across round your home place, or one you add: its major roads (64x), buildings (from "
+               "64x by their size) and counties' boundaries; its size an estimate, some tens of MB in a city")},
+)
 SGP4_LICENCE = (
     "The sgp4 package (Brandon Rhodes) is free under the MIT licence: anyone may use, copy, change, merge, publish and "
     "pass it on, free of charge, as long as its copyright notice and the licence go with it. It comes with no "
@@ -717,6 +791,7 @@ INFRASTRUCTURE = (
      "size": 3_400_000, "wait": 120,
      "about": "the cities of 15,000 people or more: named on the globe, and routers' names read with them"},
     *GLOBE2_SETS,  # liminal-libs 1.104.0: fibre, roads and railways, backbones, RIPE Atlas, the satellites
+    *MAPS_SETS,  # liminal-libs 1.107.0: the map's names, boundaries, towns, roads and buildings
 )
 
 OVERPASS_API = Api(
@@ -764,7 +839,12 @@ OVERPASS_API = Api(
              OVERPASS_DOC + "preface/commons.html",
              covered=("one request a data set, on a click: no polling, no queries in parallel, the plugin's name and "
                       "version as its User-Agent")),
-        Area("Other outputs", "XML, CSV, counts, and objects made by convert", OVERPASS_DOC + "targets/formats.html"),
+        Area("A region's roads and buildings", "the ways in a box, in XML, a piece at a time",
+             OVERPASS_DOC + "targets/formats.html",
+             covered=("liminal-libs 1.107.0: a region 20 km across round your home place or one you add, its major "
+                      "roads, buildings and counties' boundaries (out tags geom, in XML), in pieces of 0.05 degrees "
+                      "asked one after another, each read as it comes")),
+        Area("Other outputs", "CSV, counts, and objects made by convert", OVERPASS_DOC + "targets/formats.html"),
         Area("History and changes", "the map as it was at a date, and what changed between two dates", OVERPASS_DOC),
         Area("A client's status", "its slots on the server and when they come free",
              OVERPASS_DOC + "preface/commons.html"),
@@ -997,7 +1077,11 @@ GEONAMES_API = Api(
         Area("The cities", "the cities of 15,000 people or more, one zipped text file",
              "https://download.geonames.org/export/dump/",
              covered="the file, asked once on your click: every city in it, the most people first"),
-        Area("Its other files", "all its places, by country, and the smaller towns' files",
+        Area("The towns and the counties", "the places of 500 people or more (cities500.zip) and the second-order "
+             "divisions' names (admin2Codes.txt)", "https://download.geonames.org/export/dump/",
+             covered=("liminal-libs 1.107.0: both files on one click, the towns drawn from 32x by their people and "
+                      "each county named at the middle of its towns from 16x")),
+        Area("Its other files", "all its places, by country, and the other towns' files",
              "https://download.geonames.org/export/dump/"),
         Area("Its web services", "searches and lookups, with an account", "https://www.geonames.org/export/"),
     ),
@@ -1005,6 +1089,13 @@ GEONAMES_API = Api(
         Call(f"GET {GEONAMES_CITIES}", "the cities of 15,000 people or more", "The cities",
              used=("Download… on the World Wide Web tab's Internet infrastructure table, once, on your word, as a job "
                    "the page may cancel; https on every hop, to this host alone"),
+             docs="https://download.geonames.org/export/dump/"),
+        Call(f"GET {GEONAMES_PLACES}", "the places of 500 people or more", "The towns and the counties",
+             used=("Download… of Cities, towns and counties on the World Wide Web tab, on your word, as a job the "
+                   "page may cancel; https on every hop, to this host alone"), docs="https://download.geonames.org/export/dump/"),
+        Call(f"GET {GEONAMES_PLACES.rsplit('/', 1)[0]}/{GEONAMES_DIVISIONS}", "the second-order divisions' names",
+             "The towns and the counties", used="asked right after the places' file on the World Wide Web tab, on the "
+             "same click",
              docs="https://download.geonames.org/export/dump/"),
     ),
     verified=ROUTERS_VERIFIED,
@@ -1044,7 +1135,12 @@ NATURAL_EARTH_API = Api(
         Area("North America's roads", "a denser file of North America's roads (45.6 MB)", NATURAL_EARTH_SITE
              + "downloads/10m-cultural-vectors/roads/",
              covered="every road but the ferries, into the roads layer, its limit raised to 96 MB for it alone"),
-        Area("The rest of its map", "countries, places, rivers, relief and more, at 1:10m, 1:50m and 1:110m",
+        Area("Countries and states", "the countries and the states and provinces at 1:10m, their names, label "
+             "points and ranks, and the states' boundary lines", NATURAL_EARTH_SITE
+             + "downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+             covered=("liminal-libs 1.107.0: the countries' and the states' names at their label points, from the "
+                      "zoom their ranks say (their records alone read), and the states' boundary lines")),
+        Area("The rest of its map", "places, rivers, relief and more, at 1:10m, 1:50m and 1:110m",
              NATURAL_EARTH_SITE + "downloads/"),
     ),
     calls=(
@@ -1052,6 +1148,11 @@ NATURAL_EARTH_API = Api(
              used=("Download… and Update… on the World Wide Web tab's Internet infrastructure table, run by the "
                    "platform as a job: one GET a file, https on every hop, its one redirect to naciscdn.org alone"),
              docs=NATURAL_EARTH_SITE + "downloads/10m-cultural-vectors/roads/"),
+        Call("GET " + NATURAL_EARTH_DOWNLOAD + "ne_10m_admin_<0 or 1>_<file>.zip", "the countries' and the states' "
+             "files, sent on to naciscdn.org", "Countries and states",
+             used=("Download… of each of the three on the World Wide Web tab's Internet infrastructure "
+                   "table, on your click, as the roads are"),
+             docs=NATURAL_EARTH_SITE + "downloads/10m-cultural-vectors/10m-admin-0-countries/"),
     ),
     verified=VERIFIED_GLOBE2,
 )

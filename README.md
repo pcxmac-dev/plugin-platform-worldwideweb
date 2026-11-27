@@ -9,7 +9,7 @@ World Wide Web tab "as a plugin of its own".
 
 Until liminal-libs 1.105.0 the tab was the firewalls' (firewall-windows from 0.6.0, firewall-linux from 0.8.0), drawn by
 the library's Firewall base. It is this plugin's now, built on the library's `WorldWideWeb` base
-(`liminal_libs.machines.worldweb`); it needs liminal-libs 1.106.0 with its geo extra (maxminddb, which reads the GeoIP
+(`liminal_libs.machines.worldweb`); it needs liminal-libs 1.107.0 with its geo extra (maxminddb, which reads the GeoIP
 files). The firewalls keep their rules, their Netstat tab and the hosts' recording, and nothing of the tab
 (firewall-windows 0.11.0, firewall-linux 0.14.0: the user, 2026-11-26, "Delete now").
 
@@ -46,6 +46,10 @@ the tab, the capture, the GeoIP file) and the World Wide Web tab, asked every tw
   fibre on land in Africa (AfTerFibre) with Natural Earth's roads and railways drawn dashed as its stand-ins, TopoHub's
   backbones and RIPE Atlas's probes and newest traceroutes, drawn from the data sets you download and kept in the
   plugin's own `infrastructure/infrastructure.db`, each layer read by area as the globe comes nearer.
+- **The map** (0.3.0): the countries' and the states' names and the states' boundaries from the start, the counties'
+  names from 16x, the cities and towns from 32x, and the major roads and buildings from 64x of a region 20 km across
+  round your home place and of each region you add on the tab (Add a region…), each downloaded on your click and
+  drawn from this machine's disk, "© OpenStreetMap contributors" credited while they are drawn.
 - **The sky**: the satellites of Starlink, OneWeb and HughesNet, their orbits from CelesTrak, placed with the sgp4
   package once you download it, each footprint at 25 degrees of elevation; refreshed by themselves every 2 hours at
   the soonest, only while the tab is open.
@@ -83,7 +87,9 @@ accepted in a second confirmation, kept in your own login store:
   (CC BY 4.0), the Internet Topology Zoo (CC BY 4.0), OurAirports (public domain) and GeoNames (CC BY 4.0); and
   liminal-libs 1.104.0's: AfTerFibre (its licence unconfirmed, said so), Natural Earth (public domain), TopoHub (no
   licence stated for its data, said so), RIPE Atlas (its terms 3.5, non-commercial) and CelesTrak (no licence stated;
-  its usage policy kept).
+  its usage policy kept); and 0.3.0's: Natural Earth's countries and states (public domain), GeoNames' cities500 and
+  its divisions' names (CC BY 4.0), and a region's roads and buildings from OpenStreetMap through the Overpass API
+  (ODbL), asked a piece at a time within its usage policy.
 - The sgp4 package (MIT), the wheel pinned for this machine from PyPI, its sum checked; removed on your word.
 - IANA's RDAP bootstrap files, to name the networks of the routers on a route.
 

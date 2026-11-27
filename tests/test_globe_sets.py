@@ -18,8 +18,10 @@ from liminal_libs.sources.apis import problems
 from plugin_platform_worldwideweb import WorldWideWebPlugin, apis, linux, windows
 
 # the data sets' digest (sha256 of INFRASTRUCTURE as canonical JSON: sorted keys, no spaces, UTF-8), as both firewalls'
-# tests pinned it (firewall-windows 0.10.0, firewall-linux 0.13.0: nineteen data sets)
-INFRASTRUCTURE_SHA256 = "15a12e765ec87d2314e9510c29d62e600901001d7600a122a9d0c09774f48e8a"
+# tests pinned it (firewall-windows 0.10.0, firewall-linux 0.13.0: nineteen data sets); 0.3.0 (liminal-libs 1.107.0,
+# Monday list item 25): twenty-four, the map's five after them, this plugin's alone
+INFRASTRUCTURE_SHA256 = "63cb77f1560e273a8b1dc1afa3c5dcff2e71a65d75024839a9406b019b5f9d11"
+FIREWALLS_SHA256 = "15a12e765ec87d2314e9510c29d62e600901001d7600a122a9d0c09774f48e8a"  # the nineteen
 SYSTEMS = {"win32": windows, "linux": linux}
 
 
@@ -49,8 +51,11 @@ def test_the_nineteen_data_sets_are_both_firewalls_and_their_digest_is_the_one_t
                    # liminal-libs 1.104.0: fibre, its stand-ins, backbones, RIPE Atlas, the satellites
                    "afterfibre", "ne-roads", "ne-railways", "ne-roads-na", "topohub-world", "atlas-probes",
                    "atlas-traceroutes", "atlas-traceroutes6", "celestrak-starlink", "celestrak-oneweb",
-                   "celestrak-hughesnet"]
+                   "celestrak-hughesnet",
+                   # liminal-libs 1.107.0: the map's names, boundaries, towns, roads and buildings
+                   "ne-countries", "ne-states", "ne-state-lines", "geonames-places", "osm-streets"]
     assert digest(list(cards.INFRASTRUCTURE)) == INFRASTRUCTURE_SHA256 == digest(list(apis.INFRASTRUCTURE))
+    assert digest(list(cards.INFRASTRUCTURE[:19])) == FIREWALLS_SHA256  # the nineteen both firewalls pinned, as were
     for said in cards.INFRASTRUCTURE:
         d = DataSet.of(said)  # https only, a licence and a credit, a size, a known format: else a ValueError
         assert d.address().startswith("https://") and d.host in {
@@ -227,3 +232,44 @@ def test_the_sgp4_wheel_pinned_is_this_machines_on_linux():
     assert cards.SGP4_PACKAGE == cards.sgp4_package(cards.sgp4_wheel())
     for pinned in (fast, pure):
         assert satellites.Package.of(pinned).source.url.endswith("/" + pinned["name"])
+
+
+def test_the_maps_data_sets_are_read_by_the_library_with_their_sizes_licences_and_credits_said_first(cards, tmp_path):
+    """0.3.0 (liminal-libs 1.107.0, Monday list item 25; the user, 2026-11-26: "From 64x" and "Your area only"): the
+    countries' and the states' names and the states' boundaries (Natural Earth, public domain), the towns and the
+    counties (GeoNames, CC BY 4.0, two files on one click), and a region's roads and buildings round a place
+    (OpenStreetMap through the Overpass API, ODbL, its credit drawn while they are), each offered with its size and
+    licence, nothing downloaded; the region asked round no place until the globe has a home or one is added."""
+    sets = {d["id"]: DataSet.of(d) for d in cards.MAPS_SETS}
+    assert [d.layer or d.format for d in sets.values()] == ["countrynames", "statenames", "states", "geonames-places",
+                                                            "osm-xml"]
+    countries, states, lines = sets["ne-countries"], sets["ne-states"], sets["ne-state-lines"]
+    assert countries.label == ("LABEL_X", "LABEL_Y", "MIN_LABEL") and states.label == ("longitude", "latitude",
+                                                                                     "min_label")
+    assert (countries.size, states.size, lines.size) == (4_700_000, 14_220_000, 5_720_000)
+    assert not any(d.stand_in for d in (countries, states, lines)) and lines.step == 0.01
+    assert all(d.hosts == ("naciscdn.org",) and d.licence_name == "Public domain" for d in (countries, states, lines))
+    assert "label goes" in countries.licence and "roads and railways" not in countries.licence
+    places = sets["geonames-places"]
+    assert places.addresses() == ["https://download.geonames.org/export/dump/cities500.zip",
+                                  "https://download.geonames.org/export/dump/admin2Codes.txt"]
+    assert places.credit == cards.GEONAMES_CREDIT and places.limit == 48 << 20 and "middle of its towns" in (
+        places.licence)
+    streets = sets["osm-streets"]
+    assert streets.region == (20.0, 0.05) and streets.addresses() == [] and streets.credit == cards.OSM_CREDIT
+    assert streets.credit["text"] == "© OpenStreetMap contributors" and streets.limit == 128 << 20
+    home = streets.placed(51.5072, -0.1276, "London")
+    assert home.id == "osm-streets-n5151w00013" and len(home.addresses()) == 24  # 4 by 6 pieces of 0.05 degrees
+    assert all(a.startswith("https://overpass-api.de/api/interpreter?data=") for a in home.addresses())
+    assert "never this machine's address" in streets.licence
+    index = Index(tmp_path, list(cards.INFRASTRUCTURE))
+    table = {r[0]["text"] if isinstance(r[0], dict) else r[0]: r for r in index.table()["rows"]}
+    assert table["Major roads and buildings"][4]["text"] == "needs a place"  # round no place yet
+    assert "Another region: Major roads and buildings" in table
+    index.place_regions({"lat": 51.5072, "lon": -0.1276, "label": "London"})
+    words = {f["id"]: f for f in index.forms()}["world-layer-osm-streets-n5151w00013"]["confirm"]["words"]
+    assert "overpass-api.de" in words and size_words(60_000_000) in words and "in 24 requests" in words
+    geonames = form(places, tmp_path)["confirm"]["words"]
+    assert "in 2 requests" in geonames and size_words(15_600_000) in geonames
+    layers = apis.for_system("win32" if cards is windows else "linux")["layers"]
+    assert layers["geonames-places"] == cards.GEONAMES_API.name and layers["osm-xml"] == cards.OVERPASS_API.name

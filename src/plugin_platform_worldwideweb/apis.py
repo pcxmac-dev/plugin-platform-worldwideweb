@@ -57,4 +57,6 @@ def _layers(module) -> dict[str, str]:
             # liminal-libs 1.104.0: the fibre, roads and railways, backbones, RIPE Atlas and the orbits
             "shapefile": module.NATURAL_EARTH_API.name, "mvt": module.AFTERFIBRE_API.name,
             "topohub": module.TOPOHUB_API.name, "atlas-probes": module.RIPE_ATLAS.name,
-            "atlas-latest": module.RIPE_ATLAS.name, "omm-csv": module.CELESTRAK_API.name}
+            "atlas-latest": module.RIPE_ATLAS.name, "omm-csv": module.CELESTRAK_API.name,
+            # liminal-libs 1.107.0: the towns and counties, and a region's roads and buildings
+            "geonames-places": module.GEONAMES_API.name, "osm-xml": module.OVERPASS_API.name}

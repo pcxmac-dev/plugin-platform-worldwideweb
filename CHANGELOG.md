@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.3.0 (2026-11-26, provisional)
+
+Street maps on the globe (the Monday list's item 25; the user, 2026-11-22: "the street maps should account for all
+states/counties/countries/ and cities world wide", "so the world map should look a lot more detailed"; 2026-11-26:
+"From 64x" and "Your area only"). Floor: liminal-libs 1.107.0, whose World Wide Web base draws and reads them. Five data
+sets at the end of `INFRASTRUCTURE` (their pages read on 2026-11-26, `VERIFIED_MAPS`, nothing downloaded), the same in
+`windows.py` and `linux.py`, each downloaded only on your click with its size and its licence first:
+
+- **Countries' names** (`ne-countries`): Natural Earth's ne_10m_admin_0_countries.zip, 4.7 MB (5.1.1), public domain:
+  each country's name at its label point (LABEL_X, LABEL_Y), from the zoom its MIN_LABEL ranks it at; its records alone
+  are read, the borders being the globe's own map.
+- **States' and provinces' names** (`ne-states`): ne_10m_admin_1_states_provinces.zip, 14.22 MB (5.1.1): some 4,600
+  names at their label points (longitude, latitude), ranked by min_label.
+- **States' and provinces' boundaries** (`ne-state-lines`): ne_10m_admin_1_states_provinces_lines.zip, 5.72 MB
+  (5.1.0), a point every 0.01 degrees, dashed.
+- **Cities, towns and counties** (`geonames-places`): GeoNames' cities500.zip (13 MB, some 185,000 places) and
+  admin2Codes.txt (2.3 MB) on one click, CC BY 4.0: the towns from 32x by their people, each county named at the middle
+  of its towns from 16x; its limit raised to 48 MB for it alone.
+- **Major roads and buildings** (`osm-streets`): OpenStreetMap through the Overpass API, ODbL, credited "© OpenStreetMap
+  contributors" while drawn: a region 20 km across round your home place (as the globe knows it) and round each region
+  you add on the tab (Add a region…, 8 at most, kept through your login as LIMINAL_WWW_REGIONS), its motorways to
+  tertiary roads, buildings and counties' boundaries, in pieces of 0.05 degrees (24 requests at 51.5 degrees north)
+  asked one after another; its size an estimate (60 MB, its limit 128 MB).
+- The cards: GeoNames' and Natural Earth's name the new files and requests, the Overpass API's the region's pieces in XML.
+
 ## 0.2.0 (2026-11-26)
 
 The routes on real infrastructure, their cities and hubs named (the Monday list's item 27; the user, 2026-11-22: "the
