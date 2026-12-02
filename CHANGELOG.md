@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.1 (provisional, 2026-12-02)
+
+What it needs of a machine (liminal-libs 1.103.0's needs: every plugin declares its needs, read against this machine
+without sending anything). The firewalls left these two rows to it with the World Wide Web tab (firewall-windows
+0.11.2 says so), and it declared none until now: the platform said "It has not said what it needs yet".
+
+- **`NEEDS`**, two rows, each a part (the tab still draws what it can without one, and says why; the plugin stays in
+  the list): `("internet", "yes", "part", ...)`, for the GeoIP files' download (DB-IP's card) and home's place (this
+  network's public address, asked of OpenDNS's and Google's name servers, PUBLIC_DNS); `("windows:tool", "npcap",
+  "part", ...)`, Npcap's wpcap.dll for the traffic's capture, Windows' alone (on a Linux the row is not that system's).
+  Its base's rows are read through getattr alone, as every plugin's, so a library without them loads it as before.
+- Its cards (apis.py) are as they were: the rows' words name what DB-IP's, OpenDNS's, Google's and Npcap's cards say.
+- Tests: tests/test_needs.py (the base's NEEDS read through getattr alone, by ast; the two rows and their words; the
+  words against its cards; the library's own check, `needs.problems`; judged on every recorded machine, Windows and
+  Linux, never taken out of the list, the Npcap row not a Linux's; on this PC's readings each part said alone: Npcap
+  missing, unmet, the internet off at two readings 30 s apart, unmet, the plugin staying). Taken out once each, the
+  rows and each row alone fail them.
+
 ## 0.3.0 (2026-11-26)
 
 Street maps on the globe (the Monday list's item 25; the user, 2026-11-22: "the street maps should account for all

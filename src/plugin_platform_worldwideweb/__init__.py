@@ -33,7 +33,7 @@ from liminal_libs.machines.worldweb import WorldWideWeb
 
 from . import apis as cards
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 SERVING = "The firewall serving it"
 
 
@@ -60,6 +60,18 @@ class WorldWideWebPlugin(WorldWideWeb):
     GEOIP_ASN_URL = cards.GEOIP_ASN_URL
     ATTRIBUTION = cards.ATTRIBUTION
     PUBLIC_DNS = cards.PUBLIC_DNS
+    # What it needs of a machine (0.3.1; liminal_libs.needs, 1.103.0, read by name and never called), the two rows the
+    # firewalls left to it with the tab (firewall-windows 0.11.2): the internet, a part, for the GeoIP files' download
+    # (DB-IP's card) and home's place (this network's public address, asked of OpenDNS's and Google's name servers);
+    # Npcap, a part on Windows alone, for the capture (Npcap's card). Without either the tab still draws what it can
+    # and says why. Its base's rows, should it ever declare any, are read through getattr alone.
+    NEEDS = (*getattr(WorldWideWeb, "NEEDS", ()),
+             ("internet", "yes", "part",
+              "the GeoIP files' download, on a click, and home's place: this network's public address, asked of "
+              "OpenDNS's and Google's name servers"),
+             ("windows:tool", "npcap", "part",
+              "the traffic's capture at the adapter (Npcap's wpcap.dll); without it the tab draws the hosts a firewall "
+              "recorded"))
 
     def __init__(self, system: str | None = None):
         said = cards.for_system(system or _platform())
