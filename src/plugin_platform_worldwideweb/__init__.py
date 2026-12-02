@@ -60,18 +60,22 @@ class WorldWideWebPlugin(WorldWideWeb):
     GEOIP_ASN_URL = cards.GEOIP_ASN_URL
     ATTRIBUTION = cards.ATTRIBUTION
     PUBLIC_DNS = cards.PUBLIC_DNS
-    # What it needs of a machine (0.3.1; liminal_libs.needs, 1.103.0, read by name and never called), the two rows the
-    # firewalls left to it with the tab (firewall-windows 0.11.2): the internet, a part, for the GeoIP files' download
-    # (DB-IP's card) and home's place (this network's public address, asked of OpenDNS's and Google's name servers);
-    # Npcap, a part on Windows alone, for the capture (Npcap's card). Without either the tab still draws what it can
-    # and says why. Its base's rows, should it ever declare any, are read through getattr alone.
+    # What it needs of a machine (0.3.1; liminal_libs.needs, 1.103.0, read by name and never called), the rows the
+    # firewalls left to it with the tab (firewall-windows 0.11.2), each a part: the internet, for everything the tab
+    # reaches outside (each card of apis.py but the capture's: the downloads, each on a click; home's address from the
+    # name servers; RDAP's and RIPE Atlas' lookups; the routes traced); the capture library, Npcap on Windows and
+    # libpcap on Linux (the capture's card). Without one the tab still draws what it can and says why. Its base's rows,
+    # should it ever declare any, are read through getattr alone.
     NEEDS = (*getattr(WorldWideWeb, "NEEDS", ()),
              ("internet", "yes", "part",
-              "the GeoIP files' download, on a click, and home's place: this network's public address, asked of "
-              "OpenDNS's and Google's name servers"),
+              "its downloads, each on a click (GeoIP, the globe's data sets and street maps, the satellites' orbits, "
+              "sgp4); home's address from name servers; RDAP and RIPE Atlas lookups; routes traced"),
              ("windows:tool", "npcap", "part",
               "the traffic's capture at the adapter (Npcap's wpcap.dll); without it the tab draws the hosts a firewall "
-              "recorded"))
+              "recorded"),
+             ("linux:tool", "libpcap", "part",
+              "the traffic's capture at the adapter (the system's libpcap); without it the tab draws the hosts a "
+              "firewall recorded"))
 
     def __init__(self, system: str | None = None):
         said = cards.for_system(system or _platform())
