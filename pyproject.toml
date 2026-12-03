@@ -7,6 +7,9 @@ name = "plugin-platform-worldwideweb"
 version = "0.3.1"  # the plugin's own release (CHANGELOG.md); the app shows it on the Plugins view
 description = "The World Wide Web tab for Liminal's platform: the traffic, the hosts and the internet's infrastructure on a globe."
 readme = "README.md"
+# licence: 0BSD (LICENSE; what it means, and what the parts that are not Liminal's ask: LICENSE.md). No `license`
+# key yet: the build floor here, setuptools>=68, predates PEP 639's licence expressions (setuptools 77), so none
+# is declared (D21, 2026-12-03). setuptools puts LICENSE and LICENSE.md in the package's metadata by default.
 requires-python = ">=3.10"
 # the library it plugs into: liminal-libs 1.105.0's WorldWideWeb base (machines/worldweb.py: the tab, moved there from
 # the Firewall base, and what it asks of a firewall through the platform), with the GeoIP reader ([geo]); 1.106.0's
